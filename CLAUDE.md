@@ -8,13 +8,13 @@
   push, send both files. (Before 2.4 the script was the unnumbered `board_Blank.js`.)
 - **Android** (Kotlin, Jetpack Compose, Glance widget): released as numbered folders `android-X.Y/`, each with
   `board-X.Y.apk`, `board-android-source-X.Y.zip` and `board_User_Manual_Android.docx`.
-  **The latest is `android-2.6/`. Always start from the newest zip** (unzip it into a scratch folder; it contains
+  **The latest is `android-2.7/`. Always start from the newest zip** (unzip it into a scratch folder; it contains
   `board-android-source/android/...` and the manual and README).
 
 ## How the user works
 - Requests come as bullet lists of fixes, ending with "build me the new source code and apk file as vX.Y and update
   the android user manual and send them here". For that:
-  1. bump `versionCode` (+1) and `versionName` in `android/app/build.gradle.kts` (2.6 = versionCode 17);
+  1. bump `versionCode` (+1) and `versionName` in `android/app/build.gradle.kts` (2.7 = versionCode 18);
   2. make the changes, build, run the unit tests;
   3. update the manual (add the new version's items to the "What's new in 1.3 to X.Y" section, set the date/version
      line under the title, fix every section the change touches) and the README's "New in Android X.Y" section;
@@ -75,16 +75,25 @@
   `/v2_1/files/share|connect`, alerts `/v2/message_bus/ysk`, compose edit `/zimaapp/v2app/files/compose` with Etag /
   If-Match. On 1.8.0 these older ones 404: /v1/storage, /v1/disks/usb, /v1/samba/*, /v2/casaos/health|zt, /v1/sys/logs,
   /v2/users/events. Sources for 1.8 APIs: npm `@icewhale/*-openapi` packages, `zimaos-mcp`, github.com/HSinghHira/IceDash.
+- `CtrCompose.kt` + `ui/CtrComposeDialog.kt` (2.7): Edit compose file in the hold menu of a container on non-ZimaOS
+  types (`Dlg.CCompose`, `BoardVM.ctrCompose` / `ctrSaveCompose`). Linux / OMV: helper 4 `GET|POST
+  /containers/<name>/compose` (file from the compose labels, `config -q` check, `.board-backup`, `up -d`; OMV compose
+  plugin stacks via `omv-confdbadm` + `omv-rpc Compose setFile` + `omv-compose-run`). TrueNAS: custom apps only
+  (`app.config` -> `Yaml.dump`, `app.update custom_compose_config_string`, `tnRpc(waitJob)` polls `core.get_jobs`).
+  Synology: `SYNO.Docker.Project` list / get / update + `build_stream`. Unraid: Compose Manager stacks scraped from
+  /Docker (`data-scriptName`), `exec.php getYml/saveYml`, `compose_util.php composeUp` (ttyd `/logterminal/
+  compose_manager_action/ws` or `/logging.htm`). Proxmox: guest config as text (`PveConf`, PUT with `delete` + digest).
+  Text helpers in `ComposeText.kt` (`Yaml`, `ComposeYaml`, `PveConf`). None of it was tried on a real server yet.
 - `Net.kt`: two OkHttp dispatchers: main (24 per host) and checks (32 per host) used by `pingUrl`/`reachProbe`.
 - `Ctr.kt`: containers on non-ZimaOS types (hold menu Start / Stop / Restart / Logs): one driver per type (Proxmox,
   TrueNAS, Synology, Unraid, helper for OMV/Linux), `Ctrs.match` links a button by hand-picked `ctr`, address, port or
-  name; a `CtrErr.fix` makes the menu show a setup button (`BoardVM.openSetup` scrolls Settings there). "Pick from ..." in the + popup (`CtrAddDialog`, `BoardVM.addCtrButtons`) adds containers as linked buttons. ZimaOS keeps its own code in `Zima.kt`. 2.3 adds the ZimaOS App Store there (`store` / `install` / `uninstall`; `ZimaStoreDialog`, `BoardVM.zInstall`, Uninstall in the hold menu); ported to iOS in 2.4. Helper v2 (`assets/helper.py`) has the `/containers` endpoints.
+  name; a `CtrErr.fix` makes the menu show a setup button (`BoardVM.openSetup` scrolls Settings there). "Pick from ..." in the + popup (`CtrAddDialog`, `BoardVM.addCtrButtons`) adds containers as linked buttons. ZimaOS keeps its own code in `Zima.kt`. 2.3 adds the ZimaOS App Store there (`store` / `install` / `uninstall`; `ZimaStoreDialog`, `BoardVM.zInstall`, Uninstall in the hold menu); ported to iOS in 2.4. Helper v2 (`assets/helper.py`) has the `/containers` endpoints; v4 (2.7) adds `/containers/<name>/compose`.
 - `Widget.kt` + `WidgetSnap.kt`: Glance widget; uses the dashboard's snapshot when it's under 3 minutes old and was
   taken with the same settings; otherwise asks Glances first and probes LIVE only if Glances doesn't answer.
 - `ui/Look.kt`: press feedback (`pressScale`, `squish`, `glint`): Liquid Glass squish, Classic shrink + dim.
 - `ui/Components.kt`: `Modal` (Back / scrim, `onBack`, `scrollKey`), `DiscardAsk`, `Haptic`.
 - Manifest: `MainActivity` handles configuration changes itself, so rotation / dark mode / font size don't recreate it.
-- Unit tests in `app/src/test/java/app/board` (DataFileTest, NetTest, FailoverTest, LogicTest, ZimaTest, ZimaMoreTest, CtrTest, CertTest, AutoLogoTest).
+- Unit tests in `app/src/test/java/app/board` (DataFileTest, NetTest, FailoverTest, LogicTest, ZimaTest, ZimaMoreTest, CtrTest, CertTest, AutoLogoTest, ComposeTest).
 
 ## iOS script
 - The ZimaOS panel is Android only. If it's ported again: iOS passes on only the last of several `location.href` changes
