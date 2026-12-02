@@ -1,7 +1,7 @@
 # -board
 
 A live home-server dashboard and home screen widget for [Scriptable](https://scriptable.app) on iOS.
-The whole app is one file, released in numbered folders: the latest is [`ios-2.4/-board-ios-2.4.js`](ios-2.4/-board-ios-2.4.js).
+The whole app is one file, released in numbered folders: the latest is [`ios-2.8/-board-ios-2.8.js`](ios-2.8/-board-ios-2.8.js).
 
 **iPhone app (work in progress):** a real app (Swift, with a home screen widget) to install for free with SideStore or
 AltStore. Not built yet; see [`ios/README.md`](ios/README.md).
@@ -10,7 +10,25 @@ AltStore. Not built yet; see [`ios/README.md`](ios/README.md).
 [`android/dist/board.apk`](android/dist/board.apk); the step-by-step guide is the
 [Android user manual](board_User_Manual_Android.docx). See also [Android app](#android-app) below.
 
-The full step-by-step guide is the [iOS user manual](ios-2.4/board_User_Manual_iOS.docx) (Word document).
+The full step-by-step guide is the [iOS user manual](ios-2.8/board_User_Manual_iOS.docx) (Word document).
+
+## New in the Scriptable script 2.8 (Android 2.7 and 2.8: compose files)
+
+The version number now follows the Android version it matches (no iPhone 2.5 to 2.7). Built on `ios-2.4`; the
+ZimaOS panel (Android 2.5 / 2.6) is still Android only.
+
+- **Edit compose file** in the hold menu of a container (Proxmox: **Edit settings (config)**, the guest's settings as
+  `key: value` lines): Linux / OpenMediaVault through helper v5 (`/containers/<name>/compose`), TrueNAS custom apps
+  (`app.config` / `app.update`, the job followed with `core.get_jobs` in `tnRpc(waitJob)`), Synology Container Manager
+  projects (`SYNO.Docker.Project`), Unraid Compose Manager stacks (`exec.php getYml / saveYml`, then Compose Up; its
+  log window is read in a hidden web view, as Logs are). Saving checks that the file wasn't changed meanwhile.
+- **Add from compose file** in the + popup: ZimaOS (`name:` and a minimal `x-casaos` added, posted as exactly
+  `application/yaml`), TrueNAS `app.create`, Synology `/docker/<name>` + `SYNO.Docker.Project create` + build, Unraid
+  `addStack`, Linux `/opt/stacks/<name>/compose.yaml`, OpenMediaVault's compose plugin. The new button is named after
+  the stack.
+- The editor turns the iPhone keyboard's curly quotes (and pasted no-break spaces) back into plain ones, and stops
+  the page from zooming in while you type.
+- Helper v5 is embedded (`HELPER_PY`): run Copy setup command again on the server once.
 
 ## New in the Scriptable script 2.4 (the same features as Android 2.4)
 

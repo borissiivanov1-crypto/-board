@@ -2,7 +2,8 @@
 
 -board is a home-server dashboard and home screen widget. Two versions:
 - **iOS / Scriptable**: released as numbered folders `ios-X.Y/`, each with `-board-ios-X.Y.js` (the whole script) and
-  `board_User_Manual_iOS.docx`. **The latest is `ios-2.4/`.** For a new iOS version: copy the latest folder to
+  `board_User_Manual_iOS.docx`. **The latest is `ios-2.8/`** (version numbers follow the matching Android version;
+  there is no iOS 2.5 to 2.7: the ZimaOS panel ports 2.6 / 2.7 were dropped and 2.8 was built on 2.4). For a new iOS version: copy the latest folder to
   `ios-X.Y/`, rename the script to `-board-ios-X.Y.js`, set `BOARD_VERSION`, update the manual's date/version line,
   "What's new" and the file name in "Copy the script" and the requirements table, and the README's iOS paths; commit,
   push, send both files. (Before 2.4 the script was the unnumbered `board_Blank.js`.)
@@ -109,10 +110,15 @@
   `\u00B7` escapes (`\\u00B7` inside `LIVE_HTML`, a template literal; plain `\u00B7` in `LIVE_EXTRA` and the script).
   Check with `grep -nP "[^\x00-\x7F]" ios-X.Y/-board-ios-X.Y.js`. `unGarble` repairs saved text from such a copy.
 - Since the 2.4 port it has the same features as Android 2.4 (`BOARD_VERSION`), except trust-on-first-use
-  certificates, haptics and autosave (Scriptable can't). Layout: Scriptable side (Request, Keychain, files) plus a
+  certificates, haptics and autosave (Scriptable can't). 2.8 adds Android 2.7 / 2.8's compose files (Edit compose
+  file, Proxmox Edit settings (config), + > Add from compose file; Scriptable side in the "Compose files" section,
+  page side `openCompose` / `openComposeNew` in `LIVE_EXTRA`) and embeds helper v5. Not the ZimaOS panel. Layout: Scriptable side (Request, Keychain, files) plus a
   WebView page (`LIVE_HTML`, a template literal: double every backslash) and the newer page code in `LIVE_EXTRA`
   (`String.raw`, injected at load). Page -> script: `location.href = "xxx://go?d=..."` caught in `shouldAllowRequest`
   (`set://` Settings, `pwr://`, `rpc://` -> `rpcOp` -> `rpcReply` for apps / containers / logos / refresh); script ->
   page: `wv.evaluateJavaScript`. Container drivers, ZimaOS, AutoLogo, `uniqueName`: the "Apps and containers" section.
 - The iOS manual writes "-board" with a plain hyphen. No phone here: check with `node --check`, and run the page in
-  Chromium with a mock Scriptable (keep such test scripts in the scratchpad, not the repo).
+  Chromium with a mock Scriptable (keep such test scripts in the scratchpad, not the repo). What worked for 2.8: run
+  the whole script under Node with mocked globals (`Request` -> fetch, `FileManager` -> a temp folder, `Keychain`,
+  `Timer`, `WebView` -> a Playwright page whose `rpc` is redirected to `shouldAllowRequest` through an exposed
+  binding), against the real helper (`HELPER_PY`) on a fake `docker` script or small fake server APIs.
