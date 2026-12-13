@@ -1,7 +1,7 @@
 # -board
 
 A live home-server dashboard and home screen widget for [Scriptable](https://scriptable.app) on iOS.
-The whole app is one file, released in numbered folders: the latest is [`ios-2.5/-board-ios-2.5.js`](ios-2.5/-board-ios-2.5.js).
+The whole app is one file, released in numbered folders: the latest is [`ios-3.0/-board-ios-3.0.js`](ios-3.0/-board-ios-3.0.js).
 
 **iPhone app (work in progress):** a real app (Swift, with a home screen widget) to install for free with SideStore or
 AltStore. Not built yet; see [`ios/README.md`](ios/README.md).
@@ -10,7 +10,36 @@ AltStore. Not built yet; see [`ios/README.md`](ios/README.md).
 [`android/dist/board.apk`](android/dist/board.apk); the step-by-step guide is the
 [Android user manual](board_User_Manual_Android.docx). See also [Android app](#android-app) below.
 
-The full step-by-step guide is the [iOS user manual](ios-2.5/board_User_Manual_iOS.docx) (Word document).
+The full step-by-step guide is the [iOS user manual](ios-3.0/board_User_Manual_iOS.docx) (Word document).
+
+## New in the Scriptable script 3.0
+
+- **Lock Screen widgets** (`accessoryCircular` / `accessoryRectangular` / `accessoryInline`, iOS 16+): one gauge,
+  CPU / RAM / storage bars, or one line, drawn in white for iOS's one-colour Lock Screen. Widget Parameter grammar:
+  `server[;metric]` with `cpu`, `ram`, `disk`, `up`, or `all` for every server (`widgetParamParts`, `widgetMode`).
+  `extraLarge` on iPad, widget widths from a size table (`widgetInner`), gauges open their card (`?card=`), a widget
+  that throws draws an error widget instead of Scriptable's.
+- **All servers**: `probeServer(id)` checks any server (main, then failover; Glances quicklook / fs) without
+  switching the one on screen; used by the `all` widget, the dashboard's All servers list (rpc `overview`), alerts
+  and Shortcuts.
+- **History** (`board-history.json`): one sample per server every 5 minutes at most (`[time, up, cpu, ram, disk]`,
+  7 days), from widgets, the dashboard, alerts and Shortcuts. `historyOf` gives uptime %, last seen and 24 hourly
+  blocks; the enlarged cards and the large widget show the last 24 hours.
+- **Alerts** (Settings > Alerts, `board-alerts.json`): local notifications for watched servers: offline after 2
+  failed checks 2+ minutes apart, back online, storage over a level, CPU temperature in the red, a button down.
+  Checked after widget refreshes (`widgetAlerts`), by Shortcuts with `check`, and (state only) by the dashboard.
+- **Siri / Shortcuts** (`config.runsWithSiri`): `runShortcut` returns one line per server via
+  `Script.setShortcutOutput`; the input picks a server and/or `check`.
+- **Page -> script bridge**: requests go into a queue (`go()`), one `q://` page load signals, Scriptable collects
+  them with `evaluateJavaScript("__drain()")`; a lost signal is resent after 0.9 s. iOS drops all but the last of
+  several page loads asked for close together, so 2.5's one-page-load-per-request could lose taps.
+- **Dashboard**: offline card with last seen, tap the status pill to check now, Undo for a deleted button (rpc
+  `undoDelete`), top containers from Glances in the CPU / RAM cards, polling backs off while Glances doesn't answer,
+  button checks at most 8 at a time.
+- **Accessibility**: page font sizes scale with `--ts` (follows Dynamic Type via `-apple-system-body`, or 100 / 115 /
+  130 %), Reduce Motion turns animations off in both looks, VoiceOver roles / labels / states, keyboard focus.
+- **Diagnostics** (Settings > About): recent problems from `board-log.json`, Copy diagnostics (no addresses or keys).
+  A Content Security Policy keeps the page from making network requests of its own.
 
 ## New in the Scriptable script 2.5
 
@@ -134,7 +163,7 @@ Without Docker (Debian, Ubuntu, Proxmox host): `sudo apt install glances`, then 
 
 ## 2. Install the script
 
-1. In Scriptable tap **+**, paste `-board-ios-2.5.js` and give it a name.
+1. In Scriptable tap **+**, paste `-board-ios-3.0.js` and give it a name.
 2. Run it. Settings opens on **This server**: give it a name, pick your **server type**, and type the **server address**:
    an http / https list plus the IP or name, with a port only if it isn't the usual one for that type
    (e.g. `192.168.1.10` or `192.168.1.10:90`). This one address is used for LIVE / OFFLINE, Reboot / Shut down and logins.

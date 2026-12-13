@@ -2,7 +2,7 @@
 
 -board is a home-server dashboard and home screen widget. Two versions:
 - **iOS / Scriptable**: released as numbered folders `ios-X.Y/`, each with `-board-ios-X.Y.js` (the whole script) and
-  `board_User_Manual_iOS.docx`. **The latest is `ios-2.5/`.** For a new iOS version: copy the latest folder to
+  `board_User_Manual_iOS.docx`. **The latest is `ios-3.0/`.** For a new iOS version: copy the latest folder to
   `ios-X.Y/`, rename the script to `-board-ios-X.Y.js`, set `BOARD_VERSION`, update the manual's date/version line,
   "What's new" and the file name in "Copy the script" and the requirements table, and the README's iOS paths; commit,
   push, send both files. (Before 2.4 the script was the unnumbered `board_Blank.js`.)
@@ -103,5 +103,15 @@
 - 2.5 (page): overlays scroll (`align-items:flex-start`, `.modal{margin:auto}`), Settings body `#sbody` scrolls under a
   fixed header; `#qv` confirm popup (`askConfirm`); `sDirty` + Discard on Cancel; `sFail` jumps to `sf-<key>`. Script:
   `pageLoading` (no navigation after load), `tip://` (tips card), ops `lists`, `importPeek` / `import`, `exportFile`.
+- 3.0: page requests use `go(url)` (a queue drained by the script via `__drain()` after one `q://` signal); never add a
+  plain `location.href` request. Lock Screen / all-servers / error widgets (`buildWidget` dispatches on family and
+  Parameter `server;metric` / `all`), `probeServer` (any server without switching CUR), `board-history.json`
+  (`addHistory`, `historyOf`), alerts (`alertsCheck`, `widgetAlerts`, `board-alerts.json`), Siri / Shortcuts
+  (`runShortcut`), problems log (`logError`, `board-log.json`, Settings > About > Diagnostics). Page font sizes are
+  rewritten to `calc(Npx * var(--ts,1))` at load (text size). Settings page Alerts is shared.
+- Editing tools may turn `\u00B7`-style escapes into real characters: run the non-ASCII grep after every change.
+- Test harness idea that worked (scratchpad only): Playwright page as the WebView with iOS-like navigation (only the
+  last `location.href` of a turn gets through, optional cancel window), plus a widget mock that records the
+  ListWidget tree and DrawContext ops and renders them to PNG for a look.
 - The iOS manual writes "-board" with a plain hyphen. No phone here: check with `node --check`, and run the page in
   Chromium with a mock Scriptable (keep such test scripts in the scratchpad, not the repo).
