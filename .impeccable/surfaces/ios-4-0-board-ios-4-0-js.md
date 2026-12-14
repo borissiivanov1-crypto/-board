@@ -21,8 +21,10 @@ and a neon accent.
 
 OWN-WORLD: Graphite anodized aluminium ground with a fine brushed grain; panels a step lighter; engraved light-silver
 type with a one-pixel engraving shadow. ISO safety colours only for state: green OK, yellow warning (black text),
-red stop, blue action needed / tint. Plate labels in SF Pro all-small-caps, tracked; technical values (addresses,
-ports, versions, image tags) in SF Mono; everything else SF Pro. Standard iOS inset grouped lists, sheets, segmented
+red stop, blue action needed / tint. Plate labels and display type in Barlow Semi Condensed (embedded, SIL OFL), uppercase and tracked
+(adapted from SF Pro small-caps: the platform sans may not be the display voice); widgets, which can't embed
+fonts, use the DIN Condensed / DIN Alternate faces that ship with iOS. Technical values (addresses, ports,
+versions, image tags) in SF Mono; everything else SF Pro. Standard iOS inset grouped lists, sheets, segmented
 controls and switches in graphite; status as small indicator lamps; screw heads appear only on the plate.
 
 STORY: The visitor knows at once which server this is and whether it is healthy (lamp + LIVE), reads its facts and

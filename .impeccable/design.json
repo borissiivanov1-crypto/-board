@@ -1,0 +1,654 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T05:32:35+00:00",
+  "title": "Design System: -board",
+  "extensions": {
+    "colorMeta": {
+      "graphite-ground": {
+        "role": "neutral",
+        "displayName": "Graphite Ground",
+        "canonical": "#1a1a1c",
+        "oklch": "oklch(21.9% 0.004 286)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424243",
+          "#616163",
+          "#828284",
+          "#a5a5a7",
+          "#c9c9ca",
+          "#eeeeef"
+        ]
+      },
+      "plate-top": {
+        "role": "neutral",
+        "displayName": "Plate Graphite (top)",
+        "canonical": "#3d3d41",
+        "oklch": "oklch(36.2% 0.007 286)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252527",
+          "#424244",
+          "#616165",
+          "#828286",
+          "#a5a5a8",
+          "#c9c9cb",
+          "#eeeef0"
+        ]
+      },
+      "plate-mid": {
+        "role": "neutral",
+        "displayName": "Plate Graphite",
+        "canonical": "#333337",
+        "oklch": "oklch(32.3% 0.007 286)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252527",
+          "#424245",
+          "#616165",
+          "#828286",
+          "#a4a5a8",
+          "#c9c9cb",
+          "#eeeef0"
+        ]
+      },
+      "plate-bottom": {
+        "role": "neutral",
+        "displayName": "Plate Graphite (bottom)",
+        "canonical": "#2b2b2f",
+        "oklch": "oklch(29.1% 0.007 286)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252527",
+          "#424245",
+          "#616165",
+          "#828286",
+          "#a4a5a8",
+          "#c9c9cb",
+          "#eeeef0"
+        ]
+      },
+      "group": {
+        "role": "neutral",
+        "displayName": "Group",
+        "canonical": "#232325",
+        "oklch": "oklch(25.7% 0.004 286)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424243",
+          "#616163",
+          "#828284",
+          "#a5a5a7",
+          "#c9c9ca",
+          "#eeeeef"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "canonical": "#212123",
+        "oklch": "oklch(24.9% 0.004 286)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424243",
+          "#616163",
+          "#828284",
+          "#a5a5a7",
+          "#c9c9ca",
+          "#eeeeef"
+        ]
+      },
+      "raise": {
+        "role": "neutral",
+        "displayName": "Raise",
+        "canonical": "#2c2c2f",
+        "oklch": "oklch(29.4% 0.005 286)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424244",
+          "#616164",
+          "#828285",
+          "#a5a5a7",
+          "#c9c9cb",
+          "#eeeef0"
+        ]
+      },
+      "raise-pressed": {
+        "role": "neutral",
+        "displayName": "Raise Pressed",
+        "canonical": "#36363a",
+        "oklch": "oklch(33.4% 0.007 286)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252527",
+          "#424245",
+          "#616165",
+          "#828286",
+          "#a5a5a8",
+          "#c9c9cb",
+          "#eeeef0"
+        ]
+      },
+      "well": {
+        "role": "neutral",
+        "displayName": "Well",
+        "canonical": "#0f0f10",
+        "oklch": "oklch(16.9% 0.002 286)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424243",
+          "#616162",
+          "#828283",
+          "#a5a5a6",
+          "#c9c9ca",
+          "#eeeeef"
+        ]
+      },
+      "rate-track": {
+        "role": "neutral",
+        "displayName": "Rate Track",
+        "canonical": "#0e0e0f",
+        "oklch": "oklch(16.4% 0.002 286)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424243",
+          "#616162",
+          "#828283",
+          "#a5a5a6",
+          "#c9c9ca",
+          "#eeeeef"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#e9e9eb",
+        "oklch": "oklch(93.5% 0.003 286)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252526",
+          "#424243",
+          "#616162",
+          "#828284",
+          "#a5a5a6",
+          "#c9c9ca",
+          "#eeeeef"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "#ababb1",
+        "oklch": "oklch(74.3% 0.009 286)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252527",
+          "#424245",
+          "#616165",
+          "#828287",
+          "#a4a4a9",
+          "#c9c9cc",
+          "#eeeef0"
+        ]
+      },
+      "ink-tertiary": {
+        "role": "neutral",
+        "displayName": "Ink Tertiary",
+        "canonical": "#96969d",
+        "oklch": "oklch(67.5% 0.010 286)",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#252528",
+          "#414146",
+          "#616166",
+          "#828288",
+          "#a4a4a9",
+          "#c9c9cc",
+          "#eeeef1"
+        ]
+      },
+      "engraved-silver": {
+        "role": "neutral",
+        "displayName": "Engraved Silver",
+        "canonical": "#e3e7eb",
+        "oklch": "oklch(92.6% 0.007 248)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#242527",
+          "#404244",
+          "#5e6265",
+          "#7f8386",
+          "#a3a5a8",
+          "#c7c9cb",
+          "#edeff0"
+        ]
+      },
+      "plate-label": {
+        "role": "neutral",
+        "displayName": "Plate Label",
+        "canonical": "#909096",
+        "oklch": "oklch(65.5% 0.009 286)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252527",
+          "#424245",
+          "#616166",
+          "#828287",
+          "#a4a4a9",
+          "#c9c9cc",
+          "#eeeef0"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "rgba(255,255,255,.08)"
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Line Strong",
+        "canonical": "rgba(255,255,255,.14)"
+      },
+      "signal-green": {
+        "role": "signal",
+        "displayName": "Signal Green",
+        "canonical": "#31b57a",
+        "oklch": "oklch(68.8% 0.143 159)",
+        "tonalRamp": [
+          "#001105",
+          "#002f17",
+          "#00512d",
+          "#007645",
+          "#229965",
+          "#69b98e",
+          "#9fd9b8",
+          "#d5f9e3"
+        ]
+      },
+      "signal-yellow": {
+        "role": "signal",
+        "displayName": "Signal Yellow",
+        "canonical": "#ffc21a",
+        "oklch": "oklch(84.6% 0.169 85)",
+        "tonalRamp": [
+          "#160800",
+          "#381f00",
+          "#5f3900",
+          "#885600",
+          "#ac7800",
+          "#c89e40",
+          "#e4c585",
+          "#ffecc4"
+        ]
+      },
+      "signal-yellow-ink": {
+        "role": "signal",
+        "displayName": "Signal Yellow Ink",
+        "canonical": "#1a1300",
+        "oklch": "oklch(19.0% 0.039 92)",
+        "tonalRamp": [
+          "#0d0b06",
+          "#29251a",
+          "#474231",
+          "#68614b",
+          "#8a826b",
+          "#aba592",
+          "#cec9bb",
+          "#f1eee5"
+        ]
+      },
+      "signal-red": {
+        "role": "signal",
+        "displayName": "Signal Red",
+        "canonical": "#ef4136",
+        "oklch": "oklch(63.2% 0.212 28)",
+        "tonalRamp": [
+          "#210000",
+          "#4e0000",
+          "#800506",
+          "#b51412",
+          "#de4439",
+          "#f57c6d",
+          "#ffada0",
+          "#ffddd4"
+        ]
+      },
+      "signal-red-text": {
+        "role": "signal",
+        "displayName": "Signal Red Text",
+        "canonical": "#ff7468",
+        "oklch": "oklch(72.3% 0.172 27)",
+        "tonalRamp": [
+          "#1e0101",
+          "#470b0a",
+          "#761e1a",
+          "#a8312c",
+          "#cf564c",
+          "#e8857a",
+          "#ffb3a9",
+          "#ffe1da"
+        ]
+      },
+      "action-blue": {
+        "role": "primary",
+        "displayName": "Action Blue",
+        "canonical": "#2a72dd",
+        "oklch": "oklch(56.7% 0.179 259)",
+        "tonalRamp": [
+          "#000923",
+          "#032251",
+          "#0e3e84",
+          "#1d5dbb",
+          "#4080e1",
+          "#73a6f4",
+          "#a4cbff",
+          "#d7f0ff"
+        ]
+      },
+      "action-blue-ink": {
+        "role": "primary",
+        "displayName": "Action Blue Ink",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "log-ground": {
+        "role": "neutral",
+        "displayName": "Log Ground",
+        "canonical": "#07080a",
+        "oklch": "oklch(13.4% 0.005 262)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242526",
+          "#414244",
+          "#606164",
+          "#818285",
+          "#a4a5a7",
+          "#c8c9cb",
+          "#eeeef0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Server name in the large-title row; setup guide headings."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Large titles of Control and Servers."
+      },
+      "plate-model": {
+        "displayName": "Plate Model",
+        "purpose": "Engraved model line on the plate; popup titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Sheet titles."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Rating values on the plate, tabular."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Row titles, buttons, tile names."
+      },
+      "body-secondary": {
+        "displayName": "Body Secondary",
+        "purpose": "Row subtitles and hints."
+      },
+      "label": {
+        "displayName": "Engraved Label",
+        "purpose": "Plate labels, section headings, field labels, LIVE; always uppercase and tracked."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Addresses, ports, versions, image tags, logs, compose files."
+      },
+      "widget-label": {
+        "displayName": "Widget Label",
+        "purpose": "DIN Condensed Bold, drawn natively on Home Screen widgets."
+      },
+      "widget-figure": {
+        "displayName": "Widget Figure",
+        "purpose": "DIN Alternate Bold for widget figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "plate",
+        "value": "inset 0 1px 0 rgba(255,255,255,.13), inset 0 -1px 0 rgba(0,0,0,.55), 0 1px 0 rgba(0,0,0,.6), 0 14px 30px -12px rgba(0,0,0,.7)",
+        "purpose": "The rating plate's lit edge, shadowed edge and drop."
+      },
+      {
+        "name": "recess",
+        "value": "inset 0 1px 2px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.06)",
+        "purpose": "Rating tracks and icon wells."
+      },
+      {
+        "name": "engraving",
+        "value": "text-shadow: 0 -1px 0 rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.06)",
+        "purpose": "Type cut into the plate."
+      },
+      {
+        "name": "sheet",
+        "value": "0 -10px 40px rgba(0,0,0,.45)",
+        "purpose": "Bottom sheets."
+      },
+      {
+        "name": "popup",
+        "value": "0 24px 60px rgba(0,0,0,.6)",
+        "purpose": "Centred popups and search."
+      },
+      {
+        "name": "segment-selected",
+        "value": "0 1px 3px rgba(0,0,0,.35)",
+        "purpose": "Selected segment."
+      },
+      {
+        "name": "lamp",
+        "value": "inset 0 -1px 1px rgba(0,0,0,.3), 0 0 0 2px rgba(0,0,0,.28)",
+        "purpose": "Status lamp ring."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.2,.9,.3,1)",
+        "purpose": "House ease for sheets, tabs, rating fills, stamp."
+      },
+      {
+        "name": "spring",
+        "value": "cubic-bezier(.22,1,.36,1)",
+        "purpose": "Graphite spring (no overshoot)."
+      },
+      {
+        "name": "stamp",
+        "value": "0.26s; 0% opacity .2 scale 1.12 blur 1.5px, 60% opacity 1 scale .985, 100% rest",
+        "purpose": "A plate value pressing in when it arrives or changes; off under Reduce Motion."
+      },
+      {
+        "name": "sheet-rise",
+        "value": "transform .42s var(--ease)",
+        "purpose": "Bottom sheet slide up."
+      },
+      {
+        "name": "rating-fill",
+        "value": "width .9s var(--ease)",
+        "purpose": "Rating bar fill."
+      },
+      {
+        "name": "tab-in",
+        "value": ".28s, from opacity 0 translateY(6px)",
+        "purpose": "Switching tabs."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "393px"
+      }
+    ],
+    "looks": {
+      "system": "Graphite (body.graphite, style 'plate')",
+      "outsideSystem": [
+        "Classic",
+        "Liquid Glass"
+      ],
+      "note": "3.0 looks kept as user options; not governed by this file."
+    }
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Raised graphite button for ordinary actions.",
+      "html": "<button class=\"ds-b4\">Restart</button>",
+      "css": ":host{--bg:#1a1a1c;--ink:#e9e9eb;--ink2:#ababb1;--ink3:#96969d;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--well:#0f0f10;--raise:#2c2c2f;--raise2:#36363a;--group:#232325;--sheet:#212123;--ok:#31b57a;--warn:#ffc21a;--warn-ink:#1a1300;--stop:#ef4136;--stop-text:#ff7468;--acc:#2a72dd;--acc-ink:#fff;--acc-text:color-mix(in srgb,#2a72dd 70%,#fff);--disp:'Barlow Semi Condensed',-apple-system,system-ui,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,monospace;--ease:cubic-bezier(.2,.9,.3,1)} .ds-b4{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:var(--raise);color:var(--ink);font:600 16px/1 -apple-system,system-ui,sans-serif;transition:background .15s} .ds-b4:active{background:var(--raise2)} .ds-b4:focus-visible{outline:2px solid var(--acc-text);outline-offset:2px}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one filled blue action of a view.",
+      "html": "<button class=\"ds-b4p\">Save</button>",
+      "css": ":host{--bg:#1a1a1c;--ink:#e9e9eb;--ink2:#ababb1;--ink3:#96969d;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--well:#0f0f10;--raise:#2c2c2f;--raise2:#36363a;--group:#232325;--sheet:#212123;--ok:#31b57a;--warn:#ffc21a;--warn-ink:#1a1300;--stop:#ef4136;--stop-text:#ff7468;--acc:#2a72dd;--acc-ink:#fff;--acc-text:color-mix(in srgb,#2a72dd 70%,#fff);--disp:'Barlow Semi Condensed',-apple-system,system-ui,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,monospace;--ease:cubic-bezier(.2,.9,.3,1)} .ds-b4p{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:var(--acc);color:var(--acc-ink);font:600 16px/1 -apple-system,system-ui,sans-serif} .ds-b4p:active{filter:brightness(.9)} .ds-b4p:focus-visible{outline:2px solid var(--acc-text);outline-offset:2px}"
+    },
+    {
+      "name": "Destructive Button",
+      "kind": "button",
+      "refersTo": "button-destructive",
+      "description": "Solid red, only after the user confirms.",
+      "html": "<button class=\"ds-b4r\">Uninstall</button>",
+      "css": ":host{--bg:#1a1a1c;--ink:#e9e9eb;--ink2:#ababb1;--ink3:#96969d;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--well:#0f0f10;--raise:#2c2c2f;--raise2:#36363a;--group:#232325;--sheet:#212123;--ok:#31b57a;--warn:#ffc21a;--warn-ink:#1a1300;--stop:#ef4136;--stop-text:#ff7468;--acc:#2a72dd;--acc-ink:#fff;--acc-text:color-mix(in srgb,#2a72dd 70%,#fff);--disp:'Barlow Semi Condensed',-apple-system,system-ui,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,monospace;--ease:cubic-bezier(.2,.9,.3,1)} .ds-b4r{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:var(--stop);color:#fff;font:600 16px/1 -apple-system,system-ui,sans-serif} .ds-b4r:active{filter:brightness(.9)} .ds-b4r:focus-visible{outline:2px solid #fff;outline-offset:2px}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Recessed text field with an engraved label.",
+      "html": "<label class=\"ds-fld\"><span>Address</span><input value=\"zima.local\"></label>",
+      "css": ":host{--bg:#1a1a1c;--ink:#e9e9eb;--ink2:#ababb1;--ink3:#96969d;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--well:#0f0f10;--raise:#2c2c2f;--raise2:#36363a;--group:#232325;--sheet:#212123;--ok:#31b57a;--warn:#ffc21a;--warn-ink:#1a1300;--stop:#ef4136;--stop-text:#ff7468;--acc:#2a72dd;--acc-ink:#fff;--acc-text:color-mix(in srgb,#2a72dd 70%,#fff);--disp:'Barlow Semi Condensed',-apple-system,system-ui,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,monospace;--ease:cubic-bezier(.2,.9,.3,1)} .ds-fld{display:flex;flex-direction:column;gap:6px} .ds-fld span{font:600 12px/1.2 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-left:4px} .ds-fld input{height:50px;padding:0 14px;border-radius:11px;background:var(--well);border:1px solid var(--line);color:var(--ink);font:17px -apple-system,system-ui,sans-serif;caret-color:var(--acc);outline:none} .ds-fld input:focus-visible{border-color:var(--acc-text)}"
+    },
+    {
+      "name": "Tab Bar",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Bottom tabs Overview, Control, Servers.",
+      "html": "<nav class=\"ds-tab\"><button aria-selected=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M3.5 16.5a8.5 8.5 0 1 1 17 0\"/><path d=\"M12 16.5l4.2-5.2\"/><path d=\"M5.5 20h13\"/></svg>Overview</button><button><svg viewBox=\"0 0 24 24\"><path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2.2\"/><circle cx=\"9\" cy=\"17\" r=\"2.2\"/></svg>Control</button><button><svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"7\" rx=\"1.6\"/><rect x=\"4\" y=\"13\" width=\"16\" height=\"7\" rx=\"1.6\"/><path d=\"M7.5 7.5h.01M7.5 16.5h.01M12 7.5h4.5M12 16.5h4.5\"/></svg>Servers</button></nav>",
+      "css": ":host{--bg:#1a1a1c;--ink:#e9e9eb;--ink2:#ababb1;--ink3:#96969d;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--well:#0f0f10;--raise:#2c2c2f;--raise2:#36363a;--group:#232325;--sheet:#212123;--ok:#31b57a;--warn:#ffc21a;--warn-ink:#1a1300;--stop:#ef4136;--stop-text:#ff7468;--acc:#2a72dd;--acc-ink:#fff;--acc-text:color-mix(in srgb,#2a72dd 70%,#fff);--disp:'Barlow Semi Condensed',-apple-system,system-ui,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,monospace;--ease:cubic-bezier(.2,.9,.3,1)} .ds-tab{display:flex;justify-content:space-around;height:56px;padding:6px 10px 0;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(20px);border-top:1px solid var(--line)} .ds-tab button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:var(--ink3);font:600 11px/1.1 -apple-system,system-ui,sans-serif;transition:color .2s} .ds-tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round} .ds-tab button[aria-selected=true]{color:var(--acc-text)} .ds-tab button:focus-visible{outline:2px solid var(--acc-text);outline-offset:-2px;border-radius:8px}"
+    },
+    {
+      "name": "Tags",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Uppercase state tags; warning is a solid yellow fill.",
+      "html": "<span class=\"ds-tag ok\">Running</span> <span class=\"ds-tag warn\">Hot</span> <span class=\"ds-tag stop\">Stopped</span> <span class=\"ds-tag blue\">Update</span>",
+      "css": ":host{--bg:#1a1a1c;--ink:#e9e9eb;--ink2:#ababb1;--ink3:#96969d;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--well:#0f0f10;--raise:#2c2c2f;--raise2:#36363a;--group:#232325;--sheet:#212123;--ok:#31b57a;--warn:#ffc21a;--warn-ink:#1a1300;--stop:#ef4136;--stop-text:#ff7468;--acc:#2a72dd;--acc-ink:#fff;--acc-text:color-mix(in srgb,#2a72dd 70%,#fff);--disp:'Barlow Semi Condensed',-apple-system,system-ui,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,monospace;--ease:cubic-bezier(.2,.9,.3,1)} .ds-tag{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:5px;font:700 11px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;background:var(--raise);color:var(--ink2)} .ds-tag.ok{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)} .ds-tag.warn{background:var(--warn);color:var(--warn-ink)} .ds-tag.stop{background:color-mix(in srgb,var(--stop) 22%,transparent);color:var(--stop-text)} .ds-tag.blue{background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc-text)}"
+    },
+    {
+      "name": "Inset List",
+      "kind": "card",
+      "refersTo": "inset-list",
+      "description": "iOS inset grouped list with icon wells and hairlines.",
+      "html": "<div class=\"ds-grp\"><h3>App</h3><div class=\"ds-lst\"><button class=\"ds-row\"><i class=\"blue\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 4v11M7 10l5 5 5-5M5 20h14\"/></svg></i><span><b>Update</b><small>Get the newest version</small></span></button><button class=\"ds-row red\"><i><svg viewBox=\"0 0 24 24\"><path d=\"M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13\"/></svg></i><span><b>Uninstall app</b></span></button></div></div>",
+      "css": ":host{--bg:#1a1a1c;--ink:#e9e9eb;--ink2:#ababb1;--ink3:#96969d;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--well:#0f0f10;--raise:#2c2c2f;--raise2:#36363a;--group:#232325;--sheet:#212123;--ok:#31b57a;--warn:#ffc21a;--warn-ink:#1a1300;--stop:#ef4136;--stop-text:#ff7468;--acc:#2a72dd;--acc-ink:#fff;--acc-text:color-mix(in srgb,#2a72dd 70%,#fff);--disp:'Barlow Semi Condensed',-apple-system,system-ui,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,monospace;--ease:cubic-bezier(.2,.9,.3,1)} .ds-grp{display:flex;flex-direction:column;gap:6px} .ds-grp h3{margin:0 16px;font:600 12px/1.3 var(--disp);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)} .ds-lst{border-radius:14px;background:var(--group);overflow:hidden} .ds-row{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 16px;border:0;background:none;color:var(--ink);text-align:left;font:inherit} .ds-row+.ds-row::before{content:'';position:absolute;top:0;left:62px;right:0;height:1px;background:var(--line)} .ds-row:active{background:var(--raise)} .ds-row:focus-visible{outline:2px solid var(--acc-text);outline-offset:-2px} .ds-row i{width:34px;height:34px;flex:none;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--raise)} .ds-row i.blue{color:var(--acc-text)} .ds-row svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round} .ds-row span{display:flex;flex-direction:column;gap:2px} .ds-row b{font:600 16px -apple-system,system-ui,sans-serif} .ds-row small{font:12.5px -apple-system,system-ui,sans-serif;color:var(--ink2)} .ds-row.red{color:var(--stop-text)}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "refersTo": "segmented",
+      "description": "Graphite trough with a raised selected segment.",
+      "html": "<div class=\"ds-seg\"><button>Day</button><button class=\"on\">Week</button><button>Month</button></div>",
+      "css": ":host{--bg:#1a1a1c;--ink:#e9e9eb;--ink2:#ababb1;--ink3:#96969d;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--well:#0f0f10;--raise:#2c2c2f;--raise2:#36363a;--group:#232325;--sheet:#212123;--ok:#31b57a;--warn:#ffc21a;--warn-ink:#1a1300;--stop:#ef4136;--stop-text:#ff7468;--acc:#2a72dd;--acc-ink:#fff;--acc-text:color-mix(in srgb,#2a72dd 70%,#fff);--disp:'Barlow Semi Condensed',-apple-system,system-ui,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,monospace;--ease:cubic-bezier(.2,.9,.3,1)} .ds-seg{display:flex;gap:2px;padding:2px;border-radius:9px;background:var(--well)} .ds-seg button{flex:1;height:32px;border:0;border-radius:7px;background:none;color:var(--ink2);font:600 13px/1 -apple-system,system-ui,sans-serif} .ds-seg button.on{background:var(--raise2);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.35)} .ds-seg button:focus-visible{outline:2px solid var(--acc-text)}"
+    },
+    {
+      "name": "Service Tile",
+      "kind": "card",
+      "refersTo": "service-tile",
+      "description": "Dashboard service button with recessed icon and status lamp.",
+      "html": "<button class=\"ds-svc\"><span class=\"ic\"></span><b>Jellyfin</b><small>:8096</small><i class=\"ds-lamp\"></i></button>",
+      "css": ":host{--bg:#1a1a1c;--ink:#e9e9eb;--ink2:#ababb1;--ink3:#96969d;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--well:#0f0f10;--raise:#2c2c2f;--raise2:#36363a;--group:#232325;--sheet:#212123;--ok:#31b57a;--warn:#ffc21a;--warn-ink:#1a1300;--stop:#ef4136;--stop-text:#ff7468;--acc:#2a72dd;--acc-ink:#fff;--acc-text:color-mix(in srgb,#2a72dd 70%,#fff);--disp:'Barlow Semi Condensed',-apple-system,system-ui,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,monospace;--ease:cubic-bezier(.2,.9,.3,1)} .ds-svc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:170px;padding:12px 12px 11px;border-radius:14px;border:1px solid var(--line);background:var(--group);color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.4);text-align:left} .ds-svc:active{background:var(--raise)} .ds-svc:focus-visible{outline:2px solid var(--acc-text);outline-offset:2px} .ds-svc .ic{width:34px;height:34px;border-radius:9px;background:#0e0e0f;box-shadow:inset 0 1px 2px rgba(0,0,0,.7);margin-bottom:5px} .ds-svc b{font:600 15px -apple-system,system-ui,sans-serif} .ds-svc small{font:500 11.5px/1.3 var(--mono);color:var(--ink3)} .ds-lamp{position:absolute;top:13px;right:13px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#9ff2c8 0,var(--ok) 55%);box-shadow:0 0 0 2px rgba(0,0,0,.3)}"
+    },
+    {
+      "name": "Rating Plate",
+      "kind": "custom",
+      "refersTo": "rating-plate",
+      "description": "The signature: the server's engraved rating plate with screws and rating bars.",
+      "html": "<div class=\"ds-plate\"><i class=\"s a\"></i><i class=\"s b\"></i><i class=\"s c\"></i><i class=\"s d\"></i><div class=\"top\"><b>ZimaBoard 2 1664</b><span>ZimaOS 1.8.0</span></div><div class=\"rate\"><span>CPU</span><em><u style=\"width:21%\"></u></em><strong>21<small>%</small></strong></div><div class=\"rate w\"><span>Disk</span><em><u style=\"width:84%\"></u></em><strong>84<small>%</small></strong></div></div>",
+      "css": ":host{--bg:#1a1a1c;--ink:#e9e9eb;--ink2:#ababb1;--ink3:#96969d;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--well:#0f0f10;--raise:#2c2c2f;--raise2:#36363a;--group:#232325;--sheet:#212123;--ok:#31b57a;--warn:#ffc21a;--warn-ink:#1a1300;--stop:#ef4136;--stop-text:#ff7468;--acc:#2a72dd;--acc-ink:#fff;--acc-text:color-mix(in srgb,#2a72dd 70%,#fff);--disp:'Barlow Semi Condensed',-apple-system,system-ui,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,monospace;--ease:cubic-bezier(.2,.9,.3,1)} .ds-plate{position:relative;width:340px;padding:16px 18px 14px;border-radius:12px;background:linear-gradient(180deg,#3d3d41 0%,#333337 46%,#2b2b2f 100%);color:#d4d4d8;box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -1px 0 rgba(0,0,0,.55),0 1px 0 rgba(0,0,0,.6),0 14px 30px -12px rgba(0,0,0,.7)} .ds-plate::after{content:'';position:absolute;inset:5px;border-radius:8px;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.045)} .ds-plate .s{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#88888d,#434347 70%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5)} .ds-plate .a{top:9px;left:9px}.ds-plate .b{top:9px;right:9px}.ds-plate .c{bottom:9px;left:9px}.ds-plate .d{bottom:9px;right:9px} .ds-plate .top{display:flex;justify-content:space-between;align-items:baseline;padding:0 10px 10px;border-bottom:1px solid rgba(0,0,0,.4);box-shadow:0 1px 0 rgba(255,255,255,.05);margin-bottom:8px} .ds-plate .top b{font:700 19px/1.1 var(--disp);letter-spacing:.07em;text-transform:uppercase;color:#e3e7eb;text-shadow:0 -1px 0 rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.06)} .ds-plate .top span{font:600 12px/1.1 var(--disp);letter-spacing:.08em;text-transform:uppercase;color:#9aa2ab} .ds-plate .rate{display:grid;grid-template-columns:62px 1fr 58px;align-items:center;gap:10px;min-height:40px;padding:4px 10px} .ds-plate .rate span{font:700 12px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;color:#aaaab0} .ds-plate em{position:relative;height:10px;border-radius:2px;background:#0e0e0f;box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.06)} .ds-plate u{position:absolute;left:1px;top:1px;bottom:1px;border-radius:1px;background:linear-gradient(180deg,#ececee,#bdbdc2);transition:width .9s var(--ease)} .ds-plate .w u{background:var(--warn)} .ds-plate strong{text-align:right;font:600 22px/1 var(--disp);color:#f0f0f2;font-variant-numeric:tabular-nums} .ds-plate strong small{font-size:13px;color:#9a9aa0} .ds-plate .w strong{color:var(--warn)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Rating Plate",
+    "overview": "**Creative North Star: \"The Rating Plate\"**\n\nThe dashboard is the server's rating plate: the machine's name, facts and live ratings engraved on one brushed graphite plate, read in a second. Everything around the plate is plain iOS in graphite: large titles, inset grouped lists, bottom sheets, segmented controls, a tab bar. The plate is the one piece of hardware on the screen; the rest is quiet so it can be.\n\nDark-first and neutral. The ground is anodized graphite, panels sit a step lighter, and colour appears only as ISO safety colour for state (green OK, yellow warning with black text, red stop) plus one blue for action. Density is phone-native: 16px gutters, 44px tap targets, rows of 52px. The system refuses the category default (and 3.0's own look): dark cards with glowing ring gauges and a neon accent.\n\nGraphite is the 4.0 default look and the system described here. Classic and Liquid Glass are the 3.0 looks kept as user options; they sit outside this system and keep their own rules.",
+    "keyCharacteristics": [
+      "One engraved plate per screen, with four screws; screws appear nowhere else.",
+      "Neutral graphite greys; colour means state or action, never decoration.",
+      "Uppercase, tracked Barlow Semi Condensed for labels and display; SF Pro for reading; SF Mono for technical values.",
+      "Status as small indicator lamps, not glows.",
+      "Values stamp into the plate when they arrive or change."
+    ],
+    "rules": [
+      {
+        "name": "The Safety Colour Rule",
+        "body": "Green, yellow and red mean OK, warning and stop, and nothing else. A screen with no problem shows no red and no yellow.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Blue Rule",
+        "body": "Blue marks the action to take. One filled blue control per view at most; other actions are raised graphite.",
+        "section": "colors"
+      },
+      {
+        "name": "The Engraving Rule",
+        "body": "Barlow is always uppercase and tracked when it labels; it is never used for sentences. Anything the user reads as prose is SF Pro.",
+        "section": "typography"
+      },
+      {
+        "name": "The Technical Value Rule",
+        "body": "Addresses, ports, versions and tags are set in mono, even inside the plate's fact grid.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Plate Rule",
+        "body": "The brushed grain, screws, lit edge and engraved type belong to the plate alone. Lists, tiles and sheets stay flat graphite.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep one rating plate per screen and give it the full width.",
+      "Do use green, yellow and red only for state, with yellow as a fill under black text.",
+      "Do set labels in uppercase, tracked Barlow Semi Condensed (0.12 to 0.14em) and prose in SF Pro.",
+      "Do put addresses, ports, versions and image tags in mono.",
+      "Do show status with a 9px lamp, not a glow or a coloured card.",
+      "Do build secondary screens from standard iOS parts in graphite: inset lists, sheets, segmented controls, switches.",
+      "Do keep tap targets at 44px or more and let text follow the text-size setting.",
+      "Do stamp a value in when it first arrives or changes, and skip it under Reduce Motion."
+    ],
+    "donts": [
+      "Don't use glowing ring gauges, neon accents or coloured glows in Graphite.",
+      "Don't put brushed grain, screws or engraved type on anything but the plate.",
+      "Don't set sentences, hints or buttons in Barlow.",
+      "Don't add a second filled blue control to a view.",
+      "Don't use red or yellow as decoration, or yellow text on a yellow tint.",
+      "Don't nest a card inside a card; groups sit directly on the sheet."
+    ]
+  }
+}

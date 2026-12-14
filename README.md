@@ -1,7 +1,7 @@
 # -board
 
 A live home-server dashboard and home screen widget for [Scriptable](https://scriptable.app) on iOS.
-The whole app is one file, released in numbered folders: the latest is [`ios-3.0/-board-ios-3.0.js`](ios-3.0/-board-ios-3.0.js).
+The whole app is one file, released in numbered folders: the latest is [`ios-4.0/-board-ios-4.0.js`](ios-4.0/-board-ios-4.0.js).
 
 **iPhone app (work in progress):** a real app (Swift, with a home screen widget) to install for free with SideStore or
 AltStore. Not built yet; see [`ios/README.md`](ios/README.md).
@@ -10,7 +10,38 @@ AltStore. Not built yet; see [`ios/README.md`](ios/README.md).
 [`android/dist/board.apk`](android/dist/board.apk); the step-by-step guide is the
 [Android user manual](board_User_Manual_Android.docx). See also [Android app](#android-app) below.
 
-The full step-by-step guide is the [iOS user manual](ios-3.0/board_User_Manual_iOS.docx) (Word document).
+The full step-by-step guide is the [iOS user manual](ios-4.0/board_User_Manual_iOS.docx) (Word document).
+
+## New in the Scriptable script 4.0
+
+- **Setup guide** (`wzOpen`, page `p_wizard` code in `LIVE_PRO`, script side `wzOp`): first run walks through
+  language, server type (**Find my server** tries the usual `.local` names), name and address (checked before saving,
+  with a type mismatch warning), the system login (checked, then Keychain), the Linux helper (key made with
+  `crypto.getRandomValues`, one setup command), Monitoring (Glances probe, or the docker command to start it), which
+  apps or containers become buttons, the look, and widget tips. It ends by stamping the new server's rating plate.
+  Settings > About > Setup guide runs it again; + on the Servers tab adds a server with it.
+- **Graphite look** (style `plate`, body class `graphite`, the new default): the dashboard opens on the server's
+  rating plate (model, system version, address, uptime, processor, memory, CPU / RAM / disk rating bars with ticks,
+  network) on brushed graphite, safety colours only for state, Barlow Semi Condensed (embedded, SIL OFL) for labels.
+  The widgets get the same plate (`plateBg`, rating rows `plateBarImg`, DIN faces that ship with iOS). An update
+  switches to Graphite once unless Liquid Glass was in use (`migrate40`). Classic and Liquid Glass stay in Settings.
+- **Tabs and Control** (`#tabbar`: Overview, Control, Servers). Control shows, per server type (`ctlCaps`): apps and
+  containers (search, running / stopped / updates filters, details with ports, folders, containers, environment,
+  Start / Stop / Restart / Pause / Logs / Update / Remove), compose stacks, Proxmox guests with snapshots, the server's
+  system, storage, shares and notices (ZimaOS), all behind tap-twice confirmations.
+- **Compose editing**: ZimaOS apps (`/v2/app_management/zimaapp/v2app/files/compose`, Etag / If-Match, PUT as
+  `application/yaml`), stacks through helper 4 (`docker compose config -q` check, `.bak` copy, `up -d`), and Portainer
+  stacks. Editor with line numbers, highlighting, key bar, inline Find, and checks for tabs, smart quotes and repeated
+  keys. New stack creates one in `/opt/board-stacks/<name>/compose.yaml`.
+- **Portainer (optional)** on any server type: Settings > This server > Portainer (address + access token in the
+  Keychain) for containers and stacks.
+- **-board helper 4** (`HELPER_PY`, Linux / OpenMediaVault): `/compose` list, file GET / PUT, up / down / stop /
+  restart / pull / logs, new stacks, container pause / unpause / kill / rm / inspect, `/system`. The v3 API stays.
+- **Eight languages**: English, Deutsch, Español, Français, Italiano, Português, Nederlands, Polski. English strings
+  are the keys (`I18N_KEYS` / `I18N_DATA`); the page translates text nodes and attributes as they appear, the script
+  uses `T()` for widgets, notifications and Siri. Automatic follows the iPhone; Settings > Appearance > Language.
+- **Search** (magnifying glass): services, apps, containers, stacks, servers, actions and settings pages.
+- **Logs viewer**: find, 100 / 300 / 1000 lines, refresh, copy.
 
 ## New in the Scriptable script 3.0
 
@@ -163,25 +194,27 @@ Without Docker (Debian, Ubuntu, Proxmox host): `sudo apt install glances`, then 
 
 ## 2. Install the script
 
-1. In Scriptable tap **+**, paste `-board-ios-3.0.js` and give it a name.
-2. Run it. Settings opens on **This server**: give it a name, pick your **server type**, and type the **server address**:
-   an http / https list plus the IP or name, with a port only if it isn't the usual one for that type
-   (e.g. `192.168.1.10` or `192.168.1.10:90`). This one address is used for LIVE / OFFLINE, Reboot / Shut down and logins.
-   Tap **Enter login** if the type uses one. Under **Monitoring**, leave the Glances address empty if Glances runs on
-   the same server on port 61208, or turn Monitoring off if you don't use Glances. Tap **Test connection** at the bottom of
-   the page, then **Save**.
+1. In Scriptable tap **+**, paste `-board-ios-4.0.js` and give it a name.
+2. Run it. The **setup guide** opens: pick a language and your **server type** (or **Find my server**), type the
+   **server address** (the IP or name, with a port only if it isn't the usual one for that type, e.g. `192.168.1.10` or
+   `192.168.1.10:90`), enter the system's login when asked, switch Monitoring on if Glances answers, pick which apps
+   become buttons and a look. You can also close the guide and fill in Settings > This server by hand, with
+   **Test connection** at the bottom of the page.
 3. Add a Scriptable widget to your home screen and pick this script.
 
 ## Looks
 
-*Settings > Appearance* has two optional extras, both off by default:
+*Settings > Appearance*:
 
-- **Style**: *Classic* (the plain -board look) or *Liquid Glass* (iOS 26 style glass cards with a bright rim,
-  a third background glow, springy animation on presses, menus, sheets and drags, and glass rings and pills on the widget).
-  The change previews live behind the Settings sheet.
-- **Startup animation**: a short animated -board logo when the dashboard opens (tap to skip). Works with either style.
+- **Style**: *Graphite* (the default since 4.0: machined graphite with the server's rating plate, and the same plate on
+  the widgets), *Classic* (the plain -board look of 3.0) or *Liquid Glass* (iOS 26 style glass cards with a bright rim,
+  a third background glow, springy animation, and glass rings and pills on the widget). The change previews live behind
+  the Settings sheet.
+- **Language**: Automatic (the iPhone's language when -board has it) or one of the eight.
+- **Startup animation**: a short animated -board logo when the dashboard opens (tap to skip). Off by default.
 
-Themes, accent colours, glow, corners, font and button size work with both styles.
+Themes, glow and card style apply to Classic and Liquid Glass; accent colour, corners, font, button size and text size
+work with all three.
 
 ## Reboot / Shut down per server type
 

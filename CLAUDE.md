@@ -2,7 +2,7 @@
 
 -board is a home-server dashboard and home screen widget. Two versions:
 - **iOS / Scriptable**: released as numbered folders `ios-X.Y/`, each with `-board-ios-X.Y.js` (the whole script) and
-  `board_User_Manual_iOS.docx`. **The latest is `ios-3.0/`.** For a new iOS version: copy the latest folder to
+  `board_User_Manual_iOS.docx`. **The latest is `ios-4.0/`.** For a new iOS version: copy the latest folder to
   `ios-X.Y/`, rename the script to `-board-ios-X.Y.js`, set `BOARD_VERSION`, update the manual's date/version line,
   "What's new" and the file name in "Copy the script" and the requirements table, and the README's iOS paths; commit,
   push, send both files. (Before 2.4 the script was the unnumbered `board_Blank.js`.)
@@ -70,7 +70,8 @@
   System / Storage / Shares / Apps / Alerts, one `Part` per API call (404/405 -> `ZimaMore.NOT_OFFERED`), changes via
   `BoardVM.zTry` / `zDo`. Hold menu "Details and settings" -> `ZAppDetailDialog` -> `ZComposeDialog` (edit the compose
   YAML, PUT as exactly application/yaml). Endpoints are the open-source CasaOS ones (map in README "New in Android
-  2.5"); not on iOS (a port in 2.6 / 2.7 was dropped: on the iPhone it stayed on Loading). 2.6 (tried on ZimaOS 1.8.0 by the user): 1.8 paths first, older CasaOS ones as fallback
+  2.5"); on iOS since 4.0 as the Control tab's System / Storage / Shares / Notices (the 2.6 / 2.7 port had stayed on Loading
+  before 3.0's `go()` queue; 4.0 calls go through `rpc` on that queue). 2.6 (tried on ZimaOS 1.8.0 by the user): 1.8 paths first, older CasaOS ones as fallback
   (`v2or1`, `Part(hideMissing)`): OTA `/v2/installer/*`, storage `/v2/local_storage/storages|raid|disk`, shares
   `/v2_1/files/share|connect`, alerts `/v2/message_bus/ysk`, compose edit `/zimaapp/v2app/files/compose` with Etag /
   If-Match. On 1.8.0 these older ones 404: /v1/storage, /v1/disks/usb, /v1/samba/*, /v2/casaos/health|zt, /v1/sys/logs,
@@ -87,7 +88,7 @@
 - Unit tests in `app/src/test/java/app/board` (DataFileTest, NetTest, FailoverTest, LogicTest, ZimaTest, ZimaMoreTest, CtrTest, CertTest, AutoLogoTest).
 
 ## iOS script
-- The ZimaOS panel is Android only. If it's ported again: iOS passes on only the last of several `location.href` changes
+- The ZimaOS panel's features are in the iOS Control tab since 4.0. Remember: iOS passes on only the last of several `location.href` changes
   made in one go, so page -> script requests must be sent one at a time (the Chromium test bridge must copy that).
 - The script (`ios-X.Y/-board-ios-X.Y.js`) saves the same safe way (`safeWrite`, `readDataFile` with `.tmp` / `.bak`, `LOAD_NOTE` alert).
   Exports move between the iOS and Android versions (same JSON shape).
@@ -109,6 +110,33 @@
   (`addHistory`, `historyOf`), alerts (`alertsCheck`, `widgetAlerts`, `board-alerts.json`), Siri / Shortcuts
   (`runShortcut`), problems log (`logError`, `board-log.json`, Settings > About > Diagnostics). Page font sizes are
   rewritten to `calc(Npx * var(--ts,1))` at load (text size). Settings page Alerts is shared.
+- 4.0 (the big one): Graphite look (style `plate`, body class `graphite`; default, `migrate40` switches an old install
+  once unless it uses `glass`), tab bar Overview / Control / Servers, rating plate (`plateBuild`, `plate(f)`, facts from
+  `plateFacts`), Control tab (`ctlCaps` decides sections per server type; page `ctlRender`; script `ctlOp`: ops `p.caps`,
+  `p.list`, `p.detail`, `p.act`, `p.stacks`, `p.stackAct`, `p.compose`, `p.composeSave`, `p.stackNew`, `p.guestAct`,
+  `p.snap`, `p.sys`, `p.storage`, `p.z`, `p.ptSetup`, `p.ptForget`, `p.addCtr`), compose editor (`openEditor`, `yLint`,
+  inline find row: Scriptable's web view has no `prompt()`), setup guide (`wzOpen`, steps `wz_*`; script `wzOp`, ops
+  `p.wz*`), search (`palOpen`), Portainer (`ptReq`, token `board-portainer-token`), helper v4 (`HELPER_PY`, `/compose`
+  endpoints, `/system`), Graphite widgets (`plateBg`, `plateBarImg`, `plateFont` = DIN faces that ship with iOS).
+- 4.0 layout of the file: the new code sits between `// ==================== 4.0 additions ====================` and
+  `// ==================== end of 4.0 additions ====================` (before `// ---------- Run ----------`): script
+  side, then `I18N_KEYS` / `I18N_DATA`, then `LIVE_PRO_CSS` (page CSS + Barlow Semi Condensed as base64, SIL OFL) and
+  `LIVE_PRO` (page code), both `String.raw` (no backticks, no dollar-brace, a backslash stays a backslash). They are
+  injected at load: `LIVE_PRO_CSS` before `</style>`, `LIVE_EXTRA` + `LIVE_PRO` before `</script></body>`. Non-ASCII
+  is written as `\uXXXX` everywhere in that region too.
+- Old page CSS has unscoped classes (`.in`, `.hint`, `.sec`, `.seg` ...): new page parts never reuse them (4.0 uses
+  `tin`, `fhint`, `segc`, `wzin` ...). Graphite overrides go under `body.graphite`.
+- Languages (4.0): English strings are the keys. `I18N_KEYS[i]` is the English text, `I18N_DATA[lang][i]` its
+  translation (`0` = not translated, an object `{one, few, many, other}` = plural forms, Polish uses few/many). To add
+  a string: append it to `I18N_KEYS` and a value at the same index to each of de, es, fr, it, pt, nl, pl. The page
+  translates text nodes and placeholder / aria-label / title as they appear (MutationObserver, `l10nText`); a key with
+  `{name}` placeholders matches composed text (`{n}`, `{n2}`, `{count}`, `{pct}` match numbers only). Text that comes
+  from the user or the server is skipped (`translate="no"`, `.nm`, `.mono`, `pre`, `textarea` ...). The script side
+  uses `T(text, vars)` for widgets, notifications, alerts and Siri; never `T()` a server name. Settings > Appearance >
+  Language (`language`: auto or a code); only the active dictionary goes to the page (`L10N_INIT`).
+- Test harness used for 4.0 (scratchpad, not in the repo): the page in Playwright with iOS-like navigation, mock
+  ZimaOS 1.8 / Glances / Portainer / Proxmox servers and the real helper with a fake `docker`; a language pass that
+  lists leftover English and cut-off text; a widget renderer for the recorded ListWidget / DrawContext tree.
 - Editing tools may turn `\u00B7`-style escapes into real characters: run the non-ASCII grep after every change.
 - Test harness idea that worked (scratchpad only): Playwright page as the WebView with iOS-like navigation (only the
   last `location.href` of a turn gets through, optional cancel window), plus a widget mock that records the
