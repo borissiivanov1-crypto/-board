@@ -29,9 +29,9 @@
 //
 // SET UP
 // 1. In Scriptable, tap +, paste this whole script and give it a name.
-// 2. Run it. Settings opens: give the server a name, pick its type, type its address (http / https + IP or name,
-//    with a port only if it isn't the usual one, e.g. 192.168.1.10:90) and its login if asked; turn Monitoring off
-//    if you don't run Glances, tap "Test connection", then Save.
+// 2. Run it. The setup guide opens: language, server type (or "Find my server"), its address (IP or name, with a port
+//    only if it isn't the usual one, e.g. 192.168.1.10:90), its login if asked, Monitoring, which apps become buttons
+//    and the look. You can also close the guide and fill in Settings > This server by hand ("Test connection" checks it).
 //    Optional: switch on "Failover address" and type a second address for the same server (e.g. VPN address as the
 //    main server address, home network IP as the failover server address).
 // 3. Add your services with the + button (name, address, port; "Auto" finds a logo). Leave the address empty to
@@ -137,6 +137,10 @@ let DATA_READONLY = false;
 const LANG_CODES = ["en", "de", "es", "fr", "it", "pt", "nl", "pl"];
 // the feature level of this script
 const BOARD_VERSION = "4.0";
+// Where this copy keeps its settings: the files STORE-data.json, STORE-history.json ... in Scriptable's folder and
+// the Keychain entries STORE-... Leave it as "board". A second copy with another name (for example "board-blank")
+// starts empty with the setup guide and never touches the first copy's settings, logins, history or widgets.
+const STORE = "board";
 // Settings that belong to one server (everything else in Settings is shared by all servers), and the parts
 // of the data file each server has for itself (see "Servers" below)
 const SERVER_SETTING_KEYS = [
@@ -171,7 +175,7 @@ const LOG_MAX = 40;
 let LOGS = null;
 function logPath() {
   const fm = FileManager.local();
-  return fm.joinPath(fm.documentsDirectory(), "board-log.json");
+  return fm.joinPath(fm.documentsDirectory(), STORE + "-log.json");
 }
 function readLogs() {
   if (LOGS) return LOGS;
@@ -492,7 +496,7 @@ function applySettings() {
 // custom: buttons you added; edits: changes to built-in buttons; hidden: deleted built-in buttons
 function dataPath() {
   const fm = FileManager.local();
-  return fm.joinPath(fm.documentsDirectory(), "board-data.json");
+  return fm.joinPath(fm.documentsDirectory(), STORE + "-data.json");
 }
 
 // The data file is read from storage once per run and kept in memory (saveData updates the copy).
@@ -535,7 +539,7 @@ function readDataFile() {
       else {
         let bak = null;
         try { bak = readValidFile(fm, p + ".bak"); } catch (e) {}
-        const keep = fm.joinPath(fm.documentsDirectory(), "board-data.damaged-" + Date.now() + ".json");
+        const keep = fm.joinPath(fm.documentsDirectory(), STORE + "-data.damaged-" + Date.now() + ".json");
         try {
           fm.move(p, keep);
         } catch (e) {
@@ -1023,7 +1027,9 @@ const GLANCES_PASS_NAME = "board-glances-pass";
 
 // Every server keeps its own logins. Server 1 ("s1") uses the names from before there were several servers.
 function kname(base, id = CUR) {
-  return !id || id === "s1" ? base : `${base}@${id}`;
+  // another copy (STORE) keeps its own Keychain entries
+  const b = STORE === "board" ? base : base.replace(/^board-/, STORE + "-");
+  return !id || id === "s1" ? b : `${b}@${id}`;
 }
 function loginKeys(platform, id = CUR) {
   const k = LOGIN_KEYS[platform];
@@ -2824,7 +2830,7 @@ function buildLogoIndex(tree, meta) {
 }
 function logoIndexPath() {
   const fm = FileManager.local();
-  return fm.joinPath(fm.documentsDirectory(), "board-logo-index.json");
+  return fm.joinPath(fm.documentsDirectory(), STORE + "-logo-index.json");
 }
 async function logoIndex() {
   if (LOGO_INDEX) return LOGO_INDEX;
@@ -2926,7 +2932,7 @@ const ctrSupported = () => SET.platform === "zimaos" || CTR_TYPES.includes(SET.p
 let CTR_SEEN = null;
 function ctrSeenPath() {
   const fm = FileManager.local();
-  return fm.joinPath(fm.documentsDirectory(), "board-ctr-links.json");
+  return fm.joinPath(fm.documentsDirectory(), STORE + "-ctr-links.json");
 }
 function ctrSeen() {
   if (CTR_SEEN) return CTR_SEEN;
@@ -3541,7 +3547,7 @@ const LOGO_RETRY_HOURS = 12;   // a logo that failed to download is retried afte
 
 function logoDir() {
   const fm = FileManager.local();
-  const dir = fm.joinPath(fm.documentsDirectory(), "board-logos");
+  const dir = fm.joinPath(fm.documentsDirectory(), STORE + "-logos");
   if (!fm.fileExists(dir)) fm.createDirectory(dir, true);
   return dir;
 }
@@ -4221,7 +4227,7 @@ const HIST_GAP_MS = 5 * 60 * 1000;
 let HIST = null;
 function histPath() {
   const fm = FileManager.local();
-  return fm.joinPath(fm.documentsDirectory(), "board-history.json");
+  return fm.joinPath(fm.documentsDirectory(), STORE + "-history.json");
 }
 function readHistory() {
   if (HIST) return HIST;
@@ -4290,7 +4296,7 @@ const ALERT_RECHECK_MS = 15 * 60 * 1000; // a widget also checks the other watch
 let ALERTS = null;
 function alertsPath() {
   const fm = FileManager.local();
-  return fm.joinPath(fm.documentsDirectory(), "board-alerts.json");
+  return fm.joinPath(fm.documentsDirectory(), STORE + "-alerts.json");
 }
 function readAlerts() {
   if (ALERTS) return ALERTS;
@@ -4316,8 +4322,8 @@ function watched(id, A = alertSettings()) {
 async function sendNote(id, n) {
   try {
     const x = new Notification();
-    x.identifier = "board-" + id + "-" + n.key;
-    x.threadIdentifier = "board-" + id;
+    x.identifier = STORE + "-" + id + "-" + n.key;
+    x.threadIdentifier = STORE + "-" + id;
     x.title = T(n.title);
     x.body = T(n.body);
     x.sound = "default";
@@ -8708,7 +8714,7 @@ const SNAP_MS = 3 * 60 * 1000;
 let lastUp = null;
 function snapPath() {
   const fm = FileManager.local();
-  return fm.joinPath(fm.documentsDirectory(), "board-snapshot.json");
+  return fm.joinPath(fm.documentsDirectory(), STORE + "-snapshot.json");
 }
 function snapKey() {
   return JSON.stringify([serverHostOf(SAVED), SAVED.platform, SAVED.monitoring, SAVED.baseUrl, SAVED.apiVersion, SAVED.diskMounts, SAVED.maxDisks, SAVED.networkInterface, onFailover()]);

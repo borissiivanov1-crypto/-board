@@ -124,6 +124,9 @@
   `LIVE_PRO` (page code), both `String.raw` (no backticks, no dollar-brace, a backslash stays a backslash). They are
   injected at load: `LIVE_PRO_CSS` before `</style>`, `LIVE_EXTRA` + `LIVE_PRO` before `</script></body>`. Non-ASCII
   is written as `\uXXXX` everywhere in that region too.
+- `STORE` (top of the script, normally "board") names every file in Scriptable's folder and every Keychain entry
+  (`kname`). A blank copy for trying the setup guide is the same script with `const STORE = "board-blank";`: it starts
+  empty and never touches the main copy's settings.
 - Old page CSS has unscoped classes (`.in`, `.hint`, `.sec`, `.seg` ...): new page parts never reuse them (4.0 uses
   `tin`, `fhint`, `segc`, `wzin` ...). Graphite overrides go under `body.graphite`.
 - Languages (4.0): English strings are the keys. `I18N_KEYS[i]` is the English text, `I18N_DATA[lang][i]` its
