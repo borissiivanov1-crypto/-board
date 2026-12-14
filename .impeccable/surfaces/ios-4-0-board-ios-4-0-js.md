@@ -5,7 +5,7 @@ primary_target: "ios-4.0/-board-ios-4.0.js"
 related_targets: []
 ---
 
-# Surface: -board iOS dashboard page (4.0 default look "Graphite")
+# Surface: -board iOS dashboard page (4.0 look "Graphite"; Classic stays the default)
 
 Scope: the whole page shown in Scriptable's WebView: dashboard (Overview), Control (containers, stacks, VMs, storage,
 ZimaOS), Servers, Settings sheet, setup wizard, hold-menu action sheet, compose editor, toasts. Mode: Operate.

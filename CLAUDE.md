@@ -110,8 +110,9 @@
   (`addHistory`, `historyOf`), alerts (`alertsCheck`, `widgetAlerts`, `board-alerts.json`), Siri / Shortcuts
   (`runShortcut`), problems log (`logError`, `board-log.json`, Settings > About > Diagnostics). Page font sizes are
   rewritten to `calc(Npx * var(--ts,1))` at load (text size). Settings page Alerts is shared.
-- 4.0 (the big one): Graphite look (style `plate`, body class `graphite`; default, `migrate40` switches an old install
-  once unless it uses `glass`), tab bar Overview / Control / Servers, rating plate (`plateBuild`, `plate(f)`, facts from
+- 4.0 (the big one): Graphite look (style `plate`, body class `graphite`; optional, Classic is the default; `migrate40`
+  moves installs that an early 4.0 build switched to Graphite back to Classic once, flag `lookV2`; the guide's look step
+  `wz_look` shows previews `lkPreview`), tab bar Overview / Control / Servers, rating plate (`plateBuild`, `plate(f)`, facts from
   `plateFacts`), Control tab (`ctlCaps` decides sections per server type; page `ctlRender`; script `ctlOp`: ops `p.caps`,
   `p.list`, `p.detail`, `p.act`, `p.stacks`, `p.stackAct`, `p.compose`, `p.composeSave`, `p.stackNew`, `p.guestAct`,
   `p.snap`, `p.sys`, `p.storage`, `p.z`, `p.ptSetup`, `p.ptForget`, `p.addCtr`), compose editor (`openEditor`, `yLint`,

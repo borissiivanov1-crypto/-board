@@ -180,7 +180,7 @@ The dashboard is the server's rating plate: the machine's name, facts and live r
 
 Dark-first and neutral. The ground is anodized graphite, panels sit a step lighter, and colour appears only as ISO safety colour for state (green OK, yellow warning with black text, red stop) plus one blue for action. Density is phone-native: 16px gutters, 44px tap targets, rows of 52px. The system refuses the category default (and 3.0's own look): dark cards with glowing ring gauges and a neon accent.
 
-Graphite is the 4.0 default look and the system described here. Classic and Liquid Glass are the 3.0 looks kept as user options; they sit outside this system and keep their own rules.
+Graphite is the look added in 4.0 and the system described here; users pick it in Settings > Appearance or in the setup guide. Classic (the default) and Liquid Glass are the 3.0 looks; they sit outside this system and keep their own rules.
 
 **Key Characteristics:**
 - One engraved plate per screen, with four screws; screws appear nowhere else.

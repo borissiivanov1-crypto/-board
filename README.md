@@ -20,11 +20,11 @@ The full step-by-step guide is the [iOS user manual](ios-4.0/board_User_Manual_i
   `crypto.getRandomValues`, one setup command), Monitoring (Glances probe, or the docker command to start it), which
   apps or containers become buttons, the look, and widget tips. It ends by stamping the new server's rating plate.
   Settings > About > Setup guide runs it again; + on the Servers tab adds a server with it.
-- **Graphite look** (style `plate`, body class `graphite`, the new default): the dashboard opens on the server's
+- **Graphite look** (style `plate`, body class `graphite`, optional; Classic stays the default): the dashboard opens on the server's
   rating plate (model, system version, address, uptime, processor, memory, CPU / RAM / disk rating bars with ticks,
   network) on brushed graphite, safety colours only for state, Barlow Semi Condensed (embedded, SIL OFL) for labels.
-  The widgets get the same plate (`plateBg`, rating rows `plateBarImg`, DIN faces that ship with iOS). An update
-  switches to Graphite once unless Liquid Glass was in use (`migrate40`). Classic and Liquid Glass stay in Settings.
+  The widgets get the same plate (`plateBg`, rating rows `plateBarImg`, DIN faces that ship with iOS). Picked in
+  Settings > Appearance or in the setup guide, whose look step shows a preview of each look.
 - **Tabs and Control** (`#tabbar`: Overview, Control, Servers). Control shows, per server type (`ctlCaps`): apps and
   containers (search, running / stopped / updates filters, details with ports, folders, containers, environment,
   Start / Stop / Restart / Pause / Logs / Update / Remove), compose stacks, Proxmox guests with snapshots, the server's
@@ -206,10 +206,10 @@ Without Docker (Debian, Ubuntu, Proxmox host): `sudo apt install glances`, then 
 
 *Settings > Appearance*:
 
-- **Style**: *Graphite* (the default since 4.0: machined graphite with the server's rating plate, and the same plate on
-  the widgets), *Classic* (the plain -board look of 3.0) or *Liquid Glass* (iOS 26 style glass cards with a bright rim,
-  a third background glow, springy animation, and glass rings and pills on the widget). The change previews live behind
-  the Settings sheet.
+- **Style**: *Classic* (the default: the -board look with a theme and colour glows), *Graphite* (new in 4.0: machined
+  graphite with the server's rating plate, and the same plate on the widgets) or *Liquid Glass* (iOS 26 style glass
+  cards with a bright rim, a third background glow, springy animation, and glass rings and pills on the widget). The
+  change previews live behind the Settings sheet; the setup guide shows a picture of each.
 - **Language**: Automatic (the iPhone's language when -board has it) or one of the eight.
 - **Startup animation**: a short animated -board logo when the dashboard opens (tap to skip). Off by default.
 
