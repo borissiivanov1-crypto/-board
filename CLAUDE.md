@@ -8,13 +8,13 @@
   push, send both files. (Before 2.4 the script was the unnumbered `board_Blank.js`.)
 - **Android** (Kotlin, Jetpack Compose, Glance widget): released as numbered folders `android-X.Y/`, each with
   `board-X.Y.apk`, `board-android-source-X.Y.zip` and `board_User_Manual_Android.docx`.
-  **The latest is `android-2.6/`. Always start from the newest zip** (unzip it into a scratch folder; it contains
+  **The latest is `android-4.0/` (same features as iOS 4.0; versions jumped 2.6 → 4.0 to match). Always start from the newest zip** (unzip it into a scratch folder; it contains
   `board-android-source/android/...` and the manual and README).
 
 ## How the user works
 - Requests come as bullet lists of fixes, ending with "build me the new source code and apk file as vX.Y and update
   the android user manual and send them here". For that:
-  1. bump `versionCode` (+1) and `versionName` in `android/app/build.gradle.kts` (2.6 = versionCode 17);
+  1. bump `versionCode` (+1) and `versionName` in `android/app/build.gradle.kts` (4.0 = versionCode 18);
   2. make the changes, build, run the unit tests;
   3. update the manual (add the new version's items to the "What's new in 1.3 to X.Y" section, set the date/version
      line under the title, fix every section the change touches) and the README's "New in Android X.Y" section;
@@ -85,7 +85,21 @@
 - `ui/Look.kt`: press feedback (`pressScale`, `squish`, `glint`): Liquid Glass squish, Classic shrink + dim.
 - `ui/Components.kt`: `Modal` (Back / scrim, `onBack`, `scrollKey`), `DiscardAsk`, `Haptic`.
 - Manifest: `MainActivity` handles configuration changes itself, so rotation / dark mode / font size don't recreate it.
-- Unit tests in `app/src/test/java/app/board` (DataFileTest, NetTest, FailoverTest, LogicTest, ZimaTest, ZimaMoreTest, CtrTest, CertTest, AutoLogoTest).
+- 4.0 (port of iOS 2.5 / 3.0 / 4.0; map in the zip's README "New in Android 4.0"): `I18n.kt` (assets/i18n: `keys.json`
+  + one file per language exported from the script's `I18N_KEYS` / `I18N_DATA`, plus `android.json` for Android-only
+  texts as `{english: {de: ..}}`; `T()` / `tr()` translate exact, capitals, other case and `{placeholder}` patterns;
+  `fill()` keeps a message English until shown, `tt()` translates at once; add every new user-facing text to
+  `android.json` in all 7 languages, `I18nTest.androidTableIsComplete` checks it). `Wizard.kt` + `ui/WizardUI.kt`
+  (setup guide), `Control.kt` + `BoardVM4.kt` + `ui/ControlTab.kt` + `ui/Sheets.kt` (Control tab, sheets `Sh.*`, logs,
+  compose editor + `ComposeLint.kt`, Portainer), `Plate.kt` + `ui/Graphite.kt` (Graphite plate, `TabBar`),
+  `ui/Kit.kt` + `ui/IconData.kt` (4.0 building blocks and the script's icons), `ui/ServersTab.kt` (Servers, search),
+  `Fleet.kt` (History `board-history.json`, Alerts `board-alerts.json` + notifications, Problems `board-log.json`).
+  ZimaOS panel tabs now live in Control (the chip is gone). Helper 4 = the script's `HELPER_PY` with UTF-8 / error fixes.
+- Unit tests in `app/src/test/java/app/board` (DataFileTest, NetTest, FailoverTest, LogicTest, ZimaTest, ZimaMoreTest, CtrTest, CertTest, AutoLogoTest, I18nTest, ComposeLintTest, FleetTest, ControlTest).
+- UI check without a phone (scratchpad only, not in the zip): a copy of the project with Robolectric 4.14 + Roborazzi
+  (Google's Maven mirror `maven-central.storage-download.googleapis.com/maven2` when Maven Central answers 429; set
+  `robolectric.dependency.repo.url` to it), a mock Glances and the real helper with a fake `docker`; advance the main
+  looper with `ShadowLooper.idleMainLooper(100, MILLISECONDS)` so delayed checks run.
 
 ## iOS script
 - The ZimaOS panel's features are in the iOS Control tab since 4.0. Remember: iOS passes on only the last of several `location.href` changes

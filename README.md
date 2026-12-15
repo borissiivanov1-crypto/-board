@@ -6,9 +6,11 @@ The whole app is one file, released in numbered folders: the latest is [`ios-4.0
 **iPhone app (work in progress):** a real app (Swift, with a home screen widget) to install for free with SideStore or
 AltStore. Not built yet; see [`ios/README.md`](ios/README.md).
 
-**Android:** a native version (Kotlin + Jetpack Compose) is in [`android/`](android/). Install
-[`android/dist/board.apk`](android/dist/board.apk); the step-by-step guide is the
-[Android user manual](board_User_Manual_Android.docx). See also [Android app](#android-app) below.
+**Android:** a native version (Kotlin + Jetpack Compose), released in numbered folders: the latest is
+[`android-4.0/`](android-4.0/) with the app [`board-4.0.apk`](android-4.0/board-4.0.apk), its source
+[`board-android-source-4.0.zip`](android-4.0/board-android-source-4.0.zip) and the
+[Android user manual](android-4.0/board_User_Manual_Android.docx). Android 4.0 has the same features as the script 4.0.
+See also [Android app](#android-app) below.
 
 The full step-by-step guide is the [iOS user manual](ios-4.0/board_User_Manual_iOS.docx) (Word document).
 
@@ -246,14 +248,21 @@ work with all three.
 with the same features, logic and look: several servers, LIVE / OFFLINE, Glances monitoring with the enlarged cards
 (history graph, per-core load, top processes, drives, temperatures), service buttons with up/down dots, stacks,
 drag to rearrange, Widget layout, Reboot / Shut down for ZimaOS, Proxmox, TrueNAS, Unraid, Synology, OpenMediaVault
-and Linux (the same helper setup command), every theme and accent, Classic and Liquid Glass, the startup animation,
-and Settings with Test connection.
+and Linux (the same helper setup command), every theme and accent, Classic, Graphite and Liquid Glass, the startup
+animation, and Settings with Test connection.
 
-Full guide: the [Android user manual](board_User_Manual_Android.docx) (Word document).
+**Android 4.0** ports the script's 2.5, 3.0 and 4.0: the setup guide, tabs Overview / Control / Servers, the Control
+tab (apps, containers, compose stacks with the editor, Proxmox guests and snapshots, system, storage, ZimaOS shares and
+notices, Portainer), helper 4, the Graphite look, alerts (checked in the background about every 15 minutes), a week of
+history with All servers, search, eight languages, text size, backup to a file, Diagnostics and Delete everything.
+Not ported: Lock Screen widgets and Siri / Shortcuts (Scriptable-only). Developer notes per version are in the README
+inside the source zip ("New in Android 4.0").
+
+Full guide: the [Android user manual](android-4.0/board_User_Manual_Android.docx) (Word document).
 
 ### ZimaOS integration (Android and the Scriptable script, ZimaOS servers only)
 
-Only on servers whose type is **ZimaOS**, and only with the ZimaOS login saved (*Settings > Server > Enter login*).
+Only on servers whose type is **ZimaOS**, and only with the ZimaOS login saved (*Settings > This server > Enter login*).
 Other server types don't show any of this.
 
 - **Start, stop and restart apps:** hold a button that points at a ZimaOS app. The menu shows whether it's running and
