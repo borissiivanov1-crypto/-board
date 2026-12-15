@@ -7,9 +7,9 @@ The whole app is one file, released in numbered folders: the latest is [`ios-4.0
 AltStore. Not built yet; see [`ios/README.md`](ios/README.md).
 
 **Android:** a native version (Kotlin + Jetpack Compose), released in numbered folders: the latest is
-[`android-4.0/`](android-4.0/) with the app [`board-4.0.apk`](android-4.0/board-4.0.apk), its source
-[`board-android-source-4.0.zip`](android-4.0/board-android-source-4.0.zip) and the
-[Android user manual](android-4.0/board_User_Manual_Android.docx). Android 4.0 has the same features as the script 4.0.
+[`android-4.1/`](android-4.1/) with the app [`board-4.1.apk`](android-4.1/board-4.1.apk), its source
+[`board-android-source-4.1.zip`](android-4.1/board-android-source-4.1.zip) and the
+[Android user manual](android-4.1/board_User_Manual_Android.docx). Android 4.x has the same features as the script 4.0.
 See also [Android app](#android-app) below.
 
 The full step-by-step guide is the [iOS user manual](ios-4.0/board_User_Manual_iOS.docx) (Word document).
@@ -258,7 +258,10 @@ history with All servers, search, eight languages, text size, backup to a file, 
 Not ported: Lock Screen widgets and Siri / Shortcuts (Scriptable-only). Developer notes per version are in the README
 inside the source zip ("New in Android 4.0").
 
-Full guide: the [Android user manual](android-4.0/board_User_Manual_Android.docx) (Word document).
+**Android 4.1:** the button hold menu is a sheet like the script's (tiles for Open, Stop / Start, Restart, Logs, then
+the app or container, then the button).
+
+Full guide: the [Android user manual](android-4.1/board_User_Manual_Android.docx) (Word document).
 
 ### ZimaOS integration (Android and the Scriptable script, ZimaOS servers only)
 

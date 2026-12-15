@@ -8,13 +8,13 @@
   push, send both files. (Before 2.4 the script was the unnumbered `board_Blank.js`.)
 - **Android** (Kotlin, Jetpack Compose, Glance widget): released as numbered folders `android-X.Y/`, each with
   `board-X.Y.apk`, `board-android-source-X.Y.zip` and `board_User_Manual_Android.docx`.
-  **The latest is `android-4.0/` (same features as iOS 4.0; versions jumped 2.6 → 4.0 to match). Always start from the newest zip** (unzip it into a scratch folder; it contains
+  **The latest is `android-4.1/` (same features as iOS 4.0; versions jumped 2.6 → 4.0 to match; `BOARD_VERSION` stays the feature level "4.0"). Always start from the newest zip** (unzip it into a scratch folder; it contains
   `board-android-source/android/...` and the manual and README).
 
 ## How the user works
 - Requests come as bullet lists of fixes, ending with "build me the new source code and apk file as vX.Y and update
   the android user manual and send them here". For that:
-  1. bump `versionCode` (+1) and `versionName` in `android/app/build.gradle.kts` (4.0 = versionCode 18);
+  1. bump `versionCode` (+1) and `versionName` in `android/app/build.gradle.kts` (4.1 = versionCode 19);
   2. make the changes, build, run the unit tests;
   3. update the manual (add the new version's items to the "What's new in 1.3 to X.Y" section, set the date/version
      line under the title, fix every section the change touches) and the README's "New in Android X.Y" section;
@@ -94,7 +94,8 @@
   compose editor + `ComposeLint.kt`, Portainer), `Plate.kt` + `ui/Graphite.kt` (Graphite plate, `TabBar`),
   `ui/Kit.kt` + `ui/IconData.kt` (4.0 building blocks and the script's icons), `ui/ServersTab.kt` (Servers, search),
   `Fleet.kt` (History `board-history.json`, Alerts `board-alerts.json` + notifications, Problems `board-log.json`).
-  ZimaOS panel tabs now live in Control (the chip is gone). Helper 4 = the script's `HELPER_PY` with UTF-8 / error fixes.
+  ZimaOS panel tabs now live in Control (the chip is gone). 4.1: the button hold menu (`MenuDialog`) is a `Sheet` like
+  the script's `showMenu` / `menuCtr4` (tiles, app/container group, button group; Details opens `Sh.Item` / `Sh.Guest`). Helper 4 = the script's `HELPER_PY` with UTF-8 / error fixes.
 - Unit tests in `app/src/test/java/app/board` (DataFileTest, NetTest, FailoverTest, LogicTest, ZimaTest, ZimaMoreTest, CtrTest, CertTest, AutoLogoTest, I18nTest, ComposeLintTest, FleetTest, ControlTest).
 - UI check without a phone (scratchpad only, not in the zip): a copy of the project with Robolectric 4.14 + Roborazzi
   (Google's Maven mirror `maven-central.storage-download.googleapis.com/maven2` when Maven Central answers 429; set
